@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoticeMitra — Campus Notice Intelligence</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#dashboard"><span class="brand-mark">N</span><span><b>NoticeMitra</b><small data-i18n="tagline">Never miss a campus deadline</small></span></a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+  <nav id="mainNav">
+    <a class="nav-link active" href="#dashboard" data-i18n="dashboard">Dashboard</a>
+    <a class="nav-link" href="#my-notices" data-i18n="myNotices">My Notices</a>
+    <a class="nav-link" href="#deadlines" data-i18n="deadlines">Deadlines</a>
+    <a class="nav-link" href="#calendar" data-i18n="calendar">Calendar</a>
+    <a class="nav-link" href="#language" data-i18n="language">Multilingual</a>
+  </nav>
+  <div class="header-actions">
+    <label class="select-wrap" aria-label="Choose interface language">◎
+      <select id="languageSelect">
+        <option value="en">English</option><option value="hi">हिंदी</option><option value="te">తెలుగు</option>
+      </select>
+    </label>
+    <button class="theme-button" id="themeToggle" type="button" aria-label="Switch to dark mode"><span id="themeIcon">🌙</span><span id="themeText">Dark mode</span></button>
+  </div>
+</header>
+
+<main class="page" id="dashboard">
+  <section class="stats">
+    <article class="stat"><span class="stat-icon">▤</span><div><small data-i18n="saved">Saved notices</small><b id="statSaved">0</b><span data-i18n="organised">Organised in one place</span></div></article>
+    <article class="stat"><span class="stat-icon amber">⚠</span><div><small data-i18n="urgent">High urgency</small><b id="statUrgent">0</b><span data-i18n="attention">Needs your attention</span></div></article>
+    <article class="stat"><span class="stat-icon blue">▣</span><div><small data-i18n="dated">Notices with deadlines</small><b id="statDated">0</b><span data-i18n="detected">Dates detected from notices</span></div></article>
+    <div class="welcome"><b data-i18n="welcome">Your campus, in control.</b><span data-i18n="welcomeSub">Turn information into action.</span></div>
+  </section>
+
+  <section class="workspace">
+    <aside class="panel intake">
+      <div class="section-kicker" data-i18n="intakeKicker">NOTICE INTAKE</div>
+      <h1 data-i18n="addNotice">Add a Notice</h1>
+      <p class="muted" data-i18n="intakeHelp">Upload or paste any campus notice. We'll organise the important details for you.</p>
+      <div class="sample-box">
+        <label for="sampleSelect" data-i18n="trySample">Try NoticeMitra with a sample notice</label>
+        <div class="sample-row"><select id="sampleSelect"><option value="">Choose a sample notice</option></select><button class="button light" id="loadSample">Load sample</button></div>
+      </div>
+      <label class="upload-zone" id="uploadZone" for="pdfInput">
+        <span class="upload-icon">⇧</span><strong data-i18n="dropPdf">Drop your PDF here or browse files</strong>
+        <small data-i18n="pdfHelp">PDF up to 10 MB · Text-based PDFs supported</small>
+        <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
+        <span class="file-note" id="fileName">No file selected</span>
+      </label>
+      <label class="field-label" for="noticeText" data-i18n="pasteNotice">Or paste notice text</label>
+      <textarea id="noticeText" maxlength="12000" placeholder="Paste the complete campus notice here..."></textarea>
+      <div class="textarea-meta"><span data-i18n="privateNote">Private workspace · No external AI API</span><span id="charCount">0 / 12000</span></div>
+      <button class="button primary full" id="analyzeButton">✦ <span data-i18n="analyze">Analyse Notice</span> →</button>
+      <p class="privacy" data-i18n="privacy">Your notices stay in this workspace. No external AI API is used.</p>
+      <div class="message" id="intakeMessage" role="status"></div>
+    </aside>
+
+    <section class="panel result-panel" id="resultPanel">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">✦</div><div class="section-kicker" data-i18n="madeClear">YOUR NOTICE, MADE CLEAR</div>
+        <h2 data-i18n="readyTitle">Ready to understand your next notice?</h2>
+        <p data-i18n="readyText">Paste a notice or upload a PDF. NoticeMitra will bring deadlines, actions and important details into focus.</p>
+        <div class="steps"><span>01 <b data-i18n="stepAdd">Add notice</b></span><span>02 <b data-i18n="stepAnalyze">Analyse</b></span><span>03 <b data-i18n="stepAct">Take action</b></span></div>
+      </div>
+      <div id="analysisResult" class="hidden"></div>
+    </section>
+  </section>
+
+  <section class="panel section-card" id="deadlines">
+    <div class="section-heading"><div><div class="section-kicker" data-i18n="stayAhead">STAY AHEAD</div><h2 data-i18n="deadlineDash">Deadline Dashboard</h2><p class="muted" data-i18n="deadlineHelp">Upcoming dates from your saved notices</p></div><a href="#my-notices" class="text-link" data-i18n="viewAll">View all →</a></div>
+    <div class="search-row"><input id="searchInput" type="search" placeholder="Search saved notices..."><button class="button primary" id="searchButton">⌕ <span data-i18n="search">Search notices</span></button></div>
+    <div id="searchMessage" class="muted small"></div>
+    <div class="deadline-grid" id="deadlineCards"><div class="empty-card" data-i18n="emptyDeadlines">Save a notice with a detected deadline to see it here.</div></div>
+  </section>
+
+  <section class="panel section-card" id="my-notices">
+    <div class="section-heading"><div><div class="section-kicker" data-i18n="yourLibrary">YOUR LIBRARY</div><h2 data-i18n="myNotices">My Notices</h2><p class="muted" data-i18n="libraryHelp">Every notice you save appears here. Analyse a notice, then choose “Save Notice to My Notices”.</p></div><span class="count-pill" id="noticeCount">0 notices</span></div>
+    <div class="library-guide"><b data-i18n="savedHere">📍 Your saved notices live here</b><span data-i18n="savedHereHelp">After saving, your notice cards appear below. Open this section anytime to find them again.</span></div>
+    <div id="noticeLibrary" class="notice-library"><div class="empty-card" data-i18n="emptyLibrary">Your library is empty. Analyse a notice and select “Save Notice to My Notices”.</div></div>
+  </section>
+
+  <section class="panel section-card" id="calendar">
+    <div class="section-heading"><div><div class="section-kicker" data-i18n="planAhead">PLAN AHEAD</div><h2 data-i18n="calendarReminders">Calendar & Reminders</h2><p class="muted" data-i18n="calendarHelp">Download calendar reminders from saved notices with a detected deadline.</p></div></div>
+    <div class="calendar-explain"><b data-i18n="calendarWhat">What is an .ics file?</b><span data-i18n="calendarWhatHelp">It is a calendar event file. Download it, then open or import it in Google Calendar, Apple Calendar or Outlook.</span></div>
+    <div id="calendarList" class="notice-library"><div class="empty-card" data-i18n="emptyCalendar">Saved notices with deadlines will appear here.</div></div>
+  </section>
+
+  <section class="panel section-card" id="language">
+    <div class="section-heading"><div><div class="section-kicker" data-i18n="languageSupport">LANGUAGE SUPPORT</div><h2 data-i18n="multiTitle">Multilingual Interface</h2><p class="muted" data-i18n="multiHelp">Choose English, Hindi or Telugu for dashboard labels and instructions. Original notice text is not automatically translated.</p></div></div>
+    <div class="language-cards"><button data-set-language="en">English <small>English interface</small></button><button data-set-language="hi">हिंदी <small>हिंदी इंटरफ़ेस</small></button><button data-set-language="te">తెలుగు <small>తెలుగు ఇంటర్‌ఫేస్</small></button></div>
+  </section>
+  <footer>NoticeMitra <span>•</span> Student AI/ML Project <span>•</span> Built for campus clarity</footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
