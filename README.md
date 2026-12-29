@@ -46,7 +46,7 @@ The application also supports a dark theme for a more comfortable viewing experi
 
 ---
 
-## What can you do with NoticeMitra?
+## Features
 
 - **Add notices:** Paste notice content or upload text-based PDF files up to 10 MB.
 - **Analyse notices:** Identify the notice category, department, deadlines, venue, eligibility and required actions.
@@ -125,7 +125,7 @@ NoticeMitra/
 └── EXPLANATION.md
 ```
 
-## Running the Project Locally
+## Setup
 
 If you want to run NoticeMitra on your own system, follow these steps.
 
