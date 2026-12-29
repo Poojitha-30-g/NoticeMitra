@@ -1,30 +1,100 @@
 # NoticeMitra — Campus Notice Intelligence
 
-NoticeMitra helps students turn long campus notices into clear next steps. Students can paste notice text or upload a text-based PDF, review extracted information, save the notice, search their saved library and add deadlines to a calendar.
+**Making campus notices easier to understand and deadlines easier to manage.**
 
-## Features
+NoticeMitra is a web application I built to help students keep track of important information shared through college notices.
 
-- Paste notice text or upload a selectable-text PDF (10 MB maximum).
-- Six sample notices: examination, internship, placement, fee, workshop and project.
-- Rule-based category, date, department, venue, eligibility and action extraction.
-- Summary, urgency, checklist, confidence estimate and uncertainty warnings.
-- SQLite library with duplicate prevention and delete action.
-- Deadline dashboard and TF-IDF search with title/category weighting and cosine-similarity ranking.
-- Google Calendar event link and downloadable `.ics` calendar file.
-- English, Hindi and Telugu dashboard interface.
-- Light and dark themes; preferences are saved in the browser.
-- Responsive layout for desktop and mobile.
+College notices often contain important dates, instructions and eligibility details in lengthy paragraphs. It can be easy to overlook a deadline or miss an action that needs to be completed. I wanted to build something that could make this information easier to find and organise.
 
-## Technology
+With NoticeMitra, students can paste a notice or upload a text-based PDF, analyse its content, identify important details, save notices and keep track of upcoming deadlines.
 
-- Python 3 + Flask
-- HTML, CSS and JavaScript
-- SQLite
-- Scikit-learn TF-IDF and cosine similarity
-- pypdf for selectable-text PDF extraction
-- Gunicorn and Render for deployment
+### 🌐 Live Demo
 
-## Project structure
+**[Open NoticeMitra](https://noticemitra.onrender.com)**
+
+**Source Code:** [GitHub Repository](https://github.com/Poojitha-30-g/NoticeMitra)
+
+---
+
+## Screenshots
+
+Here is a look at the application and some of its main features.
+
+### 1. Dashboard
+
+The dashboard provides a starting point for adding and analysing campus notices.
+
+![NoticeMitra Dashboard](screenshots/dashboard.png)
+
+### 2. Notice Analysis
+
+An example of how NoticeMitra extracts the category, department, deadline and required actions from an internship notice.
+
+![Notice Analysis Result](screenshots/analysis-result.png)
+
+### 3. My Notices and Deadlines
+
+Saved notices can be accessed from one place, making it easier to review important information and upcoming deadlines.
+
+![My Notices and Deadlines](screenshots/my-notices.png)
+
+### 4. Dark Mode
+
+The application also supports a dark theme for a more comfortable viewing experience.
+
+![NoticeMitra Dark Mode](screenshots/dark-mode.png)
+
+---
+
+## What can you do with NoticeMitra?
+
+- **Add notices:** Paste notice content or upload text-based PDF files up to 10 MB.
+- **Analyse notices:** Identify the notice category, department, deadlines, venue, eligibility and required actions.
+- **View summaries:** Get a shorter overview of the important information in a notice.
+- **Track deadlines:** View upcoming dates through the deadline dashboard.
+- **Save notices:** Keep analysed notices in a SQLite database and avoid duplicate entries.
+- **Search notices:** Find saved notices using TF-IDF and cosine similarity.
+- **Manage calendar events:** Download `.ics` files and use them with calendar applications.
+- **Choose a language:** Use the dashboard in English, Hindi or Telugu.
+- **Switch themes:** Choose between light and dark mode.
+
+The application includes six sample notice categories: Examination, Internship, Placement, Fee, Workshop and Project.
+
+## Technology Stack
+
+I used the following technologies to build the application:
+
+| Area | Technology |
+|---|---|
+| Backend | Python, Flask |
+| Frontend | HTML, CSS, JavaScript |
+| Database | SQLite |
+| Search | Scikit-learn, TF-IDF |
+| Similarity ranking | Cosine Similarity |
+| PDF text extraction | pypdf |
+| Production server | Gunicorn |
+| Deployment | Render |
+
+## How the Application Works
+
+The application follows a simple workflow:
+
+1. A student pastes a campus notice or uploads a text-based PDF.
+2. The application extracts the notice text.
+3. The analyzer identifies relevant information using predefined rules and keyword patterns.
+4. Important details such as category, deadline, department and required actions are displayed.
+5. The student can review and save the notice.
+6. Saved notices can be searched, revisited and used to create calendar reminders.
+
+### Search Implementation
+
+For searching saved notices, I used Scikit-learn's TF-IDF vectorization and cosine similarity.
+
+The search index is built from saved notices. Notice titles and categories receive additional weight so that relevant notices can rank higher in the results.
+
+Search results are displayed according to their similarity ranking. I chose not to display raw similarity scores as percentages because they are not calibrated confidence probabilities.
+
+## Project Structure
 
 ```text
 NoticeMitra/
@@ -39,9 +109,15 @@ NoticeMitra/
 ├── templates/
 │   └── index.html
 ├── static/
-│   ├── css/style.css
-│   └── js/app.js
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
 ├── tests/
+│   ├── test_analyzer.py
+│   ├── test_database.py
+│   └── test_search.py
+├── screenshots/
 ├── data/
 ├── uploads/
 ├── requirements.txt
@@ -49,87 +125,117 @@ NoticeMitra/
 └── EXPLANATION.md
 ```
 
-## Run locally (Ubuntu)
+## Running the Project Locally
 
-Open Terminal in the extracted project folder:
+If you want to run NoticeMitra on your own system, follow these steps.
+
+### Prerequisites
+
+- Python 3.11 or later
+- Git
+
+### 1. Clone the repository
 
 ```bash
-cd ~/Downloads/NoticeMitra
+git clone https://github.com/Poojitha-30-g/NoticeMitra.git
+cd NoticeMitra
+```
+
+### 2. Create a virtual environment
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
+```
+
+### 4. Start the application
+
+```bash
 python app.py
 ```
 
-Open `http://127.0.0.1:5000`.
+Open your browser and visit:
 
-To stop the server, press `Ctrl+C`.
+```text
+http://127.0.0.1:5000
+```
 
-## Run tests
+To stop the application, press `Ctrl + C` in the terminal.
 
-In a second terminal:
+## Running the Tests
+
+The project includes automated tests for the main application functionality.
+
+Run the following command from the project directory:
 
 ```bash
-cd ~/Downloads/NoticeMitra
-source .venv/bin/activate
 python -m unittest discover -s tests -v
 ```
 
-## Search behaviour
+The tests cover:
 
-NoticeMitra uses Scikit-learn TF-IDF and cosine similarity. The search index is built from saved notices only, with extra weight given to each notice title and category. The query is transformed using that same fitted vocabulary. Results are ranked internally; the interface does not display raw cosine values as percentages because those values are ranking signals, not calibrated probabilities.
+- Classification of the six sample notice categories.
+- Correct distinction between Fee and Examination notices.
+- Deadline extraction.
+- Required-action extraction.
+- Empty notice validation.
+- Saving notices and preventing duplicates.
+- TF-IDF search ranking.
+- Handling unrelated search queries.
 
-## GitHub
+**Latest verified result: 10 tests passed.**
 
-Create an empty repository named `NoticeMitra`, then from the project folder:
+## Deployment
 
-```bash
-git init
-git add .
-git commit -m "Build NoticeMitra campus notice intelligence system"
-git branch -M main
-git remote add origin https://github.com/Poojitha-30-g/NoticeMitra.git
-git push -u origin main
-```
+NoticeMitra is deployed using Render and is accessible through a public URL.
 
-If a remote is already configured, update it with `git remote set-url origin https://github.com/Poojitha-30-g/NoticeMitra.git`.
+**Live application:** https://noticemitra.onrender.com
 
-## Deploy on Render
+The deployment uses:
 
-1. Push the project to GitHub.
-2. In Render, choose **New → Web Service** and connect the `NoticeMitra` repository.
-3. Use:
-   - Runtime: Python
-   - Build command: `pip install -r requirements.txt`
-   - Start command: `gunicorn app:app`
-   - Environment variable: `PYTHON_VERSION=3.11.11`
-4. Deploy. Render provides a public `onrender.com` URL.
-5. SQLite data on an ephemeral filesystem may be lost when the service is replaced or redeployed. If your Render plan supports a persistent disk, attach one at `/var/data` and set `NOTICE_MITRA_DB_PATH=/var/data/notices.db`. The included `render.yaml` documents this intended path.
+- Python 3.11.11
+- Build command: `pip install -r requirements.txt`
+- Start command: `gunicorn app:app`
 
-## Screenshots
+The application is connected to the GitHub repository, so future code updates can be deployed through Render.
 
-Add your own screenshots after running the application:
-- `screenshots/dashboard.png`
-- `screenshots/analysis-result.png`
-- `screenshots/my-notices.png`
-- `screenshots/dark-mode.png`
+## Current Limitations
 
-## Limitations
+There are a few things I would like to improve in future versions:
 
-- Date extraction uses readable patterns and should be checked against the original notice.
-- The confidence value is a simple heuristic, not a calibrated machine-learning probability.
-- The analyzer is rule-based; it is not a generative AI model.
-- Hindi and Telugu are supported by dashboard translations and selected keyword hints, not full semantic understanding or automatic translation of the original notice.
-- PDF extraction works with selectable text. Scanned-image OCR is not included.
-- Google Calendar opens a prefilled event page; the user confirms and saves the event there.
-- The `.ics` download is generated locally or from a saved notice.
-- Search uses TF-IDF. Title and category fields receive extra weight; raw similarity values are not shown as percentages.
+- Notice analysis currently uses rule-based extraction and keyword matching rather than a generative AI model.
+- Extracted dates should be checked against the original notice.
+- Confidence values are heuristic estimates, not calibrated machine-learning probabilities.
+- PDF processing supports selectable text. Scanned PDFs requiring OCR are not currently supported.
+- Hindi and Telugu support is available for dashboard labels and selected keyword hints, but the original notice is not automatically translated.
+- User authentication and separate private notice libraries have not yet been implemented.
+- The current Render free deployment uses temporary local storage, so saved SQLite data may not survive certain restarts or redeployments.
 
-## Future improvements
+## Future Improvements
 
-- Add reliable OCR for scanned notices.
-- Expand date formats and multilingual extraction rules.
-- Add user accounts and private per-user notice libraries.
-- Add reminder notifications and calendar sync.
-- Add evaluation data to measure extraction accuracy.
+Some features I would like to work on next include:
+
+- OCR support for scanned PDF notices.
+- Better multilingual notice analysis.
+- User registration and authentication.
+- Separate notice libraries for individual users.
+- Automated deadline reminders and notifications.
+- Improved calendar integration.
+- Evaluation datasets to measure classification and extraction accuracy.
+
+---
+
+## About the Project
+
+NoticeMitra was built as a student project to explore how web development and basic machine-learning techniques can help solve a practical campus problem.
+
+Working on it gave me hands-on experience with Flask, database integration, text processing, information extraction, search ranking, automated testing and deployment.
+
+**Built with Python, Flask, JavaScript and Scikit-learn.**
